@@ -1,77 +1,105 @@
 # Layout Forge
 
-A lightweight visual layout editor for asset-heavy, design-driven web pages.
+A local-first visual layout editor for asset-heavy, design-driven web pages.
 
-Build visually from a local `assets/` folder, export structured layout metadata, and generate the final static page.
+Layout Forge helps front-end developers build composition-heavy pages without hand-tuning every `top`, `left`, `width`, and `z-index` value in code. Drop files into a local `assets/` folder, arrange them on a freeform canvas, export structured layout metadata, and generate a final static HTML page.
 
-**Positioning**
-
-- For front-end developers who need pixel-level placement without hand-tuning absolute positioning.
-- Local-first and asset-first: drop files into `assets/`, arrange them visually, then export.
-- Focused on landing pages, hero sections, campaign pages, and other composition-heavy screens.
-- Not a full no-code website builder, CMS, or component platform.
-
-
-
-这是一个面向前端视觉编排的本地可视化布局工具，把素材放进 `assets/`，在浏览器里自由拖动、缩放、调整层级和文字属性，导出 `layout.json` 后再生成最终静态网页。
+> Status: early-stage project focused on single-screen, absolute-position layouts.
 
 ## Preview
 
 ![Editor Preview](./docs/editor-preview.png)
 
-![Output Preview](./docs/output-preview.png)
+![Generated Output Preview](./docs/output-preview.png)
 
 ## Why
 
-很多前端页面，尤其是活动页、KV 页、落地页首屏，核心问题不是“组件怎么写”，而是“元素怎么精细地摆”。  
-传统方式往往需要反复改 `top / left / width / z-index`，效率低，也不适合快速试视觉。
+For many landing pages, hero sections, campaign pages, and poster-style web experiences, the hard part is not component architecture. The hard part is visual placement.
 
-这个项目的目标就是把流程拆成两步：
+Traditional workflows often involve repeated tweaks to absolute positioning values, slow preview loops, and a lot of manual trial and error. Layout Forge turns that into a more direct workflow:
 
-1. 在可视化编辑器里完成摆放和微调。
-2. 把摆放结果导出成结构化数据，再生成网页。
+1. Arrange assets visually in the editor.
+2. Export the layout as JSON.
+3. Generate the final static page from that layout.
 
-## Features
+It is not a full no-code website builder, CMS, or design platform. It is a focused tool for asset-first page composition.
 
-- 素材文件夹驱动：自动扫描 `assets/` 中的图片和视频
-- 可视化编辑：直接拖动、缩放、调层级
-- 精确属性面板：可改 `x / y / width / height / rotation / opacity / zIndex`
-- 文本图层：支持新增文本并调整字号、字重、颜色、行高、字距
-- 一键导出：保存到 `project/layout.json`
-- 静态页面生成：运行脚本输出 `output/index.html`
-- 零依赖运行：当前版本不依赖第三方 npm 包
+## Highlights
+
+- Local-first workflow driven by files in `assets/`
+- Visual canvas editing for image, video, and text layers
+- Precise property controls for position, size, rotation, opacity, corner radius, and layer order
+- Structured export to `project/layout.json`
+- Static page generation to `output/index.html`
+- No third-party runtime dependencies in the current version
+
+## Supported Assets
+
+Images:
+
+- `png`
+- `jpg`
+- `jpeg`
+- `webp`
+- `gif`
+- `svg`
+- `avif`
+
+Videos:
+
+- `mp4`
+- `webm`
+- `mov`
+- `m4v`
+
+Subdirectories are supported, for example:
+
+```text
+assets/hero/title.png
+assets/hero/video.mp4
+```
 
 ## Quick Start
 
-要求：
+### Requirements
 
 - Node.js 20+
 
-启动编辑器：
+### Run the Editor
+
+The current version uses only the Node.js standard library, so there is no install step.
 
 ```bash
 npm run dev
 ```
 
-打开：
+Open:
 
 ```text
 http://localhost:4321
 ```
 
-生成最终页面：
+### Generate the Final Page
 
 ```bash
 npm run build
 ```
 
-如果你想从空白模板开始：
+Output:
+
+```text
+output/index.html
+```
+
+### Reset the Project State
+
+Start from a blank layout:
 
 ```bash
 npm run reset:blank
 ```
 
-如果你想恢复仓库自带 demo：
+Restore the bundled demo layout:
 
 ```bash
 npm run reset:demo
@@ -79,146 +107,88 @@ npm run reset:demo
 
 ## Workflow
 
-### 1. 放入素材
+1. Put page assets into `assets/`.
+2. Start the editor with `npm run dev`.
+3. Add assets to the canvas or create text layers.
+4. Fine-tune layout properties in the inspector and layer panel.
+5. Export the layout to `project/layout.json`.
+6. Run `npm run build` to generate the final static page.
 
-把页面要用的素材放进：
+## Editor Capabilities
 
-```text
-assets/
-```
+- Scan the local `assets/` directory and build an asset library automatically
+- Add assets to the canvas with one click
+- Drag elements directly on the canvas
+- Resize selected elements from the canvas
+- Edit scene settings such as title, width, height, and background
+- Edit element properties such as `x`, `y`, `width`, `height`, `rotation`, `opacity`, `borderRadius`, and `zIndex`
+- Create text layers and adjust text content, font size, font weight, color, alignment, line height, and letter spacing
+- Reorder layers from the layer panel or by direct `zIndex` editing
+- Export the current layout to `project/layout.json` and download a backup copy as `layout.export.json`
 
-支持类型：
+## Keyboard Shortcuts
 
-- `png`
-- `jpg` / `jpeg`
-- `webp`
-- `gif`
-- `svg`
-- `avif`
-- `mp4`
-- `webm`
-- `mov`
-- `m4v`
-
-也支持子目录，例如：
-
-```text
-assets/hero/title.png
-assets/hero/video.mp4
-```
-
-### 2. 在编辑器里排版
-
-编辑器包含三个区域：
-
-- 左侧：素材库
-- 中间：画布
-- 右侧：场景属性、元素属性、图层面板
-
-常用操作：
-
-- 点击“加入画布”添加素材
-- 点击“新增文字”创建文本图层
-- 直接拖动画布元素移动位置
-- 拖右下角圆点缩放元素
-- 在右侧面板精确输入尺寸和坐标
-- 用图层面板调整上下顺序
-
-快捷键：
-
-- `Delete` / `Backspace` 删除当前元素
-- `方向键` 微调位置
-- `Shift + 方向键` 大步微调
-- `Ctrl + S` / `Cmd + S` 导出布局
-
-### 3. 导出布局
-
-点击“导出布局”后会发生两件事：
-
-- 写入 `project/layout.json`
-- 浏览器额外下载一份 `layout.export.json` 作为备份
-
-### 4. 生成网页
-
-运行：
-
-```bash
-npm run build
-```
-
-输出文件：
-
-```text
-output/index.html
-```
-
-生成页会根据 `layout.json` 中的布局信息，读取 `../assets/` 中的素材并渲染最终网页。
+- `Delete` / `Backspace`: remove the selected element
+- Arrow keys: move the selected element by 1px
+- `Shift` + arrow keys: move by 10px
+- `Ctrl` + `S` / `Cmd` + `S`: export the current layout
 
 ## Scripts
 
-- `npm run dev`：启动本地编辑器服务
-- `npm run start`：同 `dev`
-- `npm run build`：根据 `project/layout.json` 生成最终网页
-- `npm run generate`：同 `build`
-- `npm run check`：检查核心脚本语法
-- `npm run reset:blank`：把当前布局重置为空白模板
-- `npm run reset:demo`：把当前布局恢复为仓库自带 demo
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the local editor server |
+| `npm run start` | Alias for `npm run dev` |
+| `npm run build` | Generate the final static page from `project/layout.json` |
+| `npm run generate` | Alias for `npm run build` |
+| `npm run check` | Run syntax checks for the core project files |
+| `npm run reset:blank` | Replace the current layout with the blank template |
+| `npm run reset:demo` | Replace the current layout with the bundled demo template |
+
+## Output Model
+
+- `project/layout.json` is the source of truth for the current composition
+- `npm run build` generates a single `output/index.html` file from that layout
+- Generated HTML references files from `../assets/`, so `assets/` must be kept alongside the output when sharing or deploying the result
 
 ## Project Structure
 
 ```text
-assets/                 页面素材目录，默认不提交真实素材
-docs/                   README 预览图
-output/                 生成结果目录
-project/                布局 JSON
-public/                 编辑器前端页面
-scripts/                生成脚本
-.github/workflows/      GitHub Actions
-server.mjs              本地服务
+assets/                 Local assets used by the editor and generated page
+docs/                   README preview images
+output/                 Generated output
+project/                Layout JSON files
+public/                 Front-end editor files
+scripts/                Build and reset scripts
+.github/workflows/      CI workflow
+server.mjs              Local development server
 ```
-
-补充说明：
-
-- `project/layout.json` 是当前正在使用的布局
-- `project/layout.blank.json` 是空白模板
-- `project/layout.demo.json` 是演示模板
-
-## GitHub Upload Notes
-
-这个仓库已经按适合上传 GitHub 的方式整理过：
-
-- 添加了 `.gitignore`
-- 添加了 `LICENSE`
-- 添加了 `.editorconfig` 和 `.gitattributes`
-- 添加了 GitHub Actions CI
-- `assets/` 默认忽略真实素材，只保留 `.gitkeep`
-- `output/` 作为生成目录，默认不提交生成结果
-
-如果你准备正式上传，只需要再做两件事：
-
-1. 把仓库名、简介、标签在 GitHub 页面上补好。
-2. 如果你有自己的开源协议偏好，再把 `LICENSE` 换成你要的版本。
 
 ## Current Scope
 
-当前版本导出的是“绝对定位设计稿式页面”，更适合：
+Layout Forge is currently best suited for:
 
-- 落地页
-- KV 页
-- 活动页首屏
-- 海报式网页
-- 强视觉编排页面
+- Landing pages
+- Hero sections
+- Campaign pages
+- Microsites with fixed compositions
+- Poster-style, visual-first web screens
 
-它不是响应式页面搭建器，也不是完整设计软件。当前模型更偏向“视觉稿转静态网页”。
+It is currently not intended to be:
+
+- A responsive page builder
+- A full design tool replacement
+- A component-based site generator
+- A CMS or no-code platform
 
 ## Roadmap
 
-- 图层分组 / 文件夹
-- 参考线与吸附线
-- 多画板支持
-- 导出 React / Vue 组件
-- 动画时间线
-- 文本样式预设
+- Layer groups and folders
+- Guides and snapping
+- Multi-artboard support
+- React or Vue export targets
+- Animation timeline support
+- Text style presets
 
 ## License
 
