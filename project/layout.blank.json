@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "updatedAt": null,
+  "scene": {
+    "title": "Untitled Landing",
+    "width": 1440,
+    "height": 900,
+    "background": "linear-gradient(135deg, #f6efe4 0%, #ead7c1 100%)"
+  },
+  "elements": []
+}

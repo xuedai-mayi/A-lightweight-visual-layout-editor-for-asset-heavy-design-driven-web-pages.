@@ -1,0 +1,27 @@
+{
+  "name": "layout-forge",
+  "version": "0.1.0",
+  "description": "A lightweight visual layout editor for asset-heavy, design-driven web pages.",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "keywords": [
+    "frontend",
+    "layout-editor",
+    "visual-editor",
+    "static-page",
+    "design-tool"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "dev": "node server.mjs",
+    "start": "node server.mjs",
+    "build": "node scripts/generate.mjs",
+    "generate": "node scripts/generate.mjs",
+    "check": "node --check server.mjs && node --check public/app.js && node --check scripts/generate.mjs && node --check scripts/reset-layout.mjs",
+    "reset:blank": "node scripts/reset-layout.mjs blank",
+    "reset:demo": "node scripts/reset-layout.mjs demo"
+  }
+}

@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Forge</title>
+    <link rel="icon" href="data:," />
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Layout Forge</p>
+          <h1>网页元素排布工作台</h1>
+          <p class="subline">把素材丢进 <code>assets/</code>，在这里拖拽排版，再导出生成页面。</p>
+        </div>
+
+        <div class="topbar-actions">
+          <button id="refreshAssetsButton" class="button ghost">刷新素材</button>
+          <button id="addTextButton" class="button ghost">新增文字</button>
+          <button id="exportButton" class="button primary">导出布局</button>
+        </div>
+      </header>
+
+      <main class="workspace">
+        <aside class="panel library-panel">
+          <div class="panel-title-row">
+            <div>
+              <p class="section-label">素材库</p>
+              <h2>文件夹资产</h2>
+            </div>
+            <span id="assetCount" class="count-chip">0</span>
+          </div>
+          <p class="panel-copy">支持图片和视频。新增文件后点击刷新，就会自动出现在这里。</p>
+          <div id="assetLibrary" class="asset-grid"></div>
+        </aside>
+
+        <section class="stage-column">
+          <div class="panel stage-toolbar">
+            <div>
+              <p class="section-label">场景</p>
+              <strong id="sceneMeta">1440 × 900</strong>
+            </div>
+            <div id="statusChip" class="status-chip" data-tone="muted">准备就绪</div>
+          </div>
+
+          <div class="stage-shell">
+            <div class="stage-backdrop">
+              <div id="sceneCanvas" class="scene-canvas"></div>
+            </div>
+          </div>
+        </section>
+
+        <aside class="right-column">
+          <section class="panel inspector-panel">
+            <div class="panel-title-row">
+              <div>
+                <p class="section-label">设置</p>
+                <h2>场景属性</h2>
+              </div>
+            </div>
+            <div id="sceneInspector"></div>
+          </section>
+
+          <section class="panel inspector-panel">
+            <div class="panel-title-row">
+              <div>
+                <p class="section-label">选中层</p>
+                <h2>元素属性</h2>
+              </div>
+            </div>
+            <div id="elementInspector"></div>
+          </section>
+
+          <section class="panel inspector-panel">
+            <div class="panel-title-row">
+              <div>
+                <p class="section-label">层级</p>
+                <h2>图层面板</h2>
+              </div>
+            </div>
+            <div class="layer-toolbar">
+              <button id="bringForwardButton" class="button ghost small">上移</button>
+              <button id="sendBackwardButton" class="button ghost small">下移</button>
+              <button id="bringToFrontButton" class="button ghost small">置顶</button>
+              <button id="sendToBackButton" class="button ghost small">置底</button>
+            </div>
+            <div id="layersList" class="layers-list"></div>
+          </section>
+        </aside>
+      </main>
+
+      <footer class="footer-note">
+        导出会写入 <code>project/layout.json</code>。之后运行 <code>npm run generate</code>，生成结果在
+        <code>output/index.html</code>。
+      </footer>
+    </div>
+
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>

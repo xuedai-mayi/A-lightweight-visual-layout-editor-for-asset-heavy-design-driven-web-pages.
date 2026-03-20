@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Layout Forge Demo</title>
+    <link rel="icon" href="data:," />
+    <style>
+      :root {
+        color-scheme: light;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+      }
+
+      body {
+        font-family: "Segoe UI Variable", "PingFang SC", "Microsoft YaHei", sans-serif;
+        background: #17120d;
+        color: #fff8ee;
+      }
+
+      .viewport {
+        display: grid;
+        min-height: 100vh;
+        place-items: center;
+        padding: 24px;
+        background:
+          radial-gradient(circle at top left, rgba(255, 214, 153, 0.22), transparent 28%),
+          radial-gradient(circle at bottom right, rgba(255, 128, 92, 0.16), transparent 25%),
+          linear-gradient(135deg, #251c16 0%, #120f0d 100%);
+      }
+
+      .stage-wrap {
+        position: relative;
+        width: 100%;
+        display: grid;
+        place-items: center;
+      }
+
+      .scene {
+        position: relative;
+        overflow: hidden;
+        transform-origin: top left;
+        background: linear-gradient(135deg, #f5eee5 0%, #e7d2b8 45%, #d5bea0 100%);
+        box-shadow:
+          0 32px 80px rgba(0, 0, 0, 0.45),
+          inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      }
+
+      .layer {
+        position: absolute;
+        transform-origin: center center;
+      }
+
+      .layer-media,
+      .layer-text-inner {
+        width: 100%;
+        height: 100%;
+        display: block;
+      }
+
+      .layer-media {
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .layer-text-inner {
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="viewport">
+      <section class="stage-wrap">
+        <div
+          id="scene"
+          class="scene"
+          style="width:1440px;height:900px"
+        >
+
+      <div class="layer layer-text" style="left:92px;top:78px;width:680px;height:106px;z-index:1;opacity:1;transform:rotate(0deg);border-radius:0px">
+        <div class="layer-text-inner" style="font-size:84px;font-weight:800;color:#18202b;text-align:left;line-height:0.95;letter-spacing:1.6px">LAYOUT FORGE</div>
+      </div>
+    
+
+      <div class="layer layer-text" style="left:96px;top:220px;width:560px;height:180px;z-index:2;opacity:0.94;transform:rotate(0deg);border-radius:0px">
+        <div class="layer-text-inner" style="font-size:28px;font-weight:500;color:#2b3644;text-align:left;line-height:1.5;letter-spacing:0px">把素材放进 assets 文件夹，在编辑器里拖动、缩放、调层级，然后一键导出布局 JSON，再生成最终网页。</div>
+      </div>
+    
+
+      <div class="layer layer-text" style="left:818px;top:138px;width:470px;height:360px;z-index:3;opacity:1;transform:rotate(-5deg);border-radius:18px">
+        <div class="layer-text-inner" style="font-size:48px;font-weight:700;color:#fff7ef;text-align:left;line-height:1.15;letter-spacing:0.4px">Drag freely<br />Resize visually<br />Export layout<br />Generate page</div>
+      </div>
+    
+
+      <div class="layer layer-text" style="left:96px;top:742px;width:720px;height:64px;z-index:4;opacity:0.9;transform:rotate(0deg);border-radius:0px">
+        <div class="layer-text-inner" style="font-size:30px;font-weight:600;color:#8f3b1d;text-align:left;line-height:1.2;letter-spacing:0.3px">Visual editor  -&gt;  layout.json  -&gt;  static output</div>
+      </div>
+    
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (() => {
+        const scene = document.getElementById("scene");
+        const sceneWidth = 1440;
+        const sceneHeight = 900;
+
+        function fitScene() {
+          const scale = Math.min(
+            (window.innerWidth - 48) / sceneWidth,
+            (window.innerHeight - 48) / sceneHeight,
+            1
+          );
+          scene.style.transform = "scale(" + scale + ")";
+          scene.parentElement.style.width = sceneWidth * scale + "px";
+          scene.parentElement.style.height = sceneHeight * scale + "px";
+        }
+
+        window.addEventListener("resize", fitScene);
+        fitScene();
+      })();
+    </script>
+  </body>
+</html>
